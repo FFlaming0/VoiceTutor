@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="tech.fflamingo.daoserver.mapper.UserDaoMapper">
+
+    <select id="selectUserInfoAndCipher" resultType="tech.fflamingo.common.entity.User">
+        select user_id, username, telephone, email, password, avatar, address from fuchuang.user
+        where username = #{account} or email = #{account} or telephone = #{account}
+    </select>
+
+    <insert id="insertUser">
+        insert into fuchuang.user (user_id, username, telephone, email, password, avatar, address, state, create_time, last_login)
+        values (#{userId}, #{username}, #{telephone}, #{email}, #{password}, #{avatar}, #{address}, #{state}, #{createTime}, #{lastLogin})
+    </insert>
+
+    <update id="updateUser">
+        update fuchuang.user
+        <set>
+            username = #{username},
+            email = #{email},
+            avatar = #{avatar},
+            address = #{address}
+        </set>
+        where user_id = #{userId}
+    </update>
+
+    <update id="updatePassword">
+        update fuchuang.user
+        <set>
+            password = #{password}
+        </set>
+        where email = #{email}
+    </update>
+
+</mapper>

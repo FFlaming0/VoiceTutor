@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: feign
+
+#resilience4j:
+#  timelimiter:
+#    instances:
+#      timeoutService:
+#        timeoutDuration: 2s # 超时时间为2秒
+#  circuitbreaker:
+#    instances:
+#      circuitbreakerService:
+#        slidingWindowSize: 10 # 滑动窗口大小为10
+#        failureRateThreshold: 50 # 失败率阈值为50%
+#        waitDurationInOpenState: 10s # 打开状态等待时间为10秒
+#  retry:
+#    instances:
+#      retryService:
+#        maxAttempts: 3 # 最大重试次数为5次
+#        waitDuration: 1000ms # 重试间隔为1000毫秒（1秒）
+#        enableExponentialBackoff: true # 启用指数回退
+#        exponentialBackoffMultiplier: 1.5 # 指数回退倍数为1.5
+##        retryExceptions:
+##          - java.lang.RuntimeException # 需要重试的异常类型
+#  bulkhead:
+#    instances:
+#      bulkheadService:
+#        maxConcurrentCalls: 5 # 批隔离允许的最大并发调用数为5
+#        maxWaitDuration: 10s # 等待许可的最大时间为1秒
+
+logging:
+  level:
+    org.apache.http.wire: DEBUG
+    feign: DEBUG

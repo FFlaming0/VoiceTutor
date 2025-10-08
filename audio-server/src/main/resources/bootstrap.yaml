@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: audio-server
+  config:
+    import: optional:file:.env.audioserver-dev[.yaml]
+  profiles:
+    active: dev #开发环境，这里是dev
+  cloud:
+    nacos:
+      server-addr: 114.55.110.226:8848 # Nacos地址
+      config:
+        file-extension: yaml # 文件后缀名
+        refresh-enabled: true
+        enabled: true
+        group: fuchuang
+      discovery:
+        group: fuchuang

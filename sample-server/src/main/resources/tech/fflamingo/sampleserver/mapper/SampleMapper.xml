@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="tech.fflamingo.sampleserver.mapper.SampleMapper">
+
+    <select id="getSampleWithTags" resultType="tech.fflamingo.common.entity.Sample">
+        select sample_id, sample_name, tag, origin_audio, language
+        from fuchuang.sample
+        where user_id = #{userId} or user_id = '00000000000000000000000000000000'
+        <if test="language != null and !language.isEmpty()">
+            <foreach collection="language" item="lang" open="AND (" separator=" OR " close=")">
+                FIND_IN_SET(#{lang}, language) > 0
+            </foreach>
+        </if>
+        <if test="tags != null and !tags.isEmpty()">
+            <foreach collection="tags" item="tag" open="AND (" separator=" AND " close=")">
+                FIND_IN_SET(#{tag}, tag) > 0
+            </foreach>
+        </if>
+    </select>
+    
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="tech.fflamingo.historyserver.mapper.HistoryDaoMapper">
+
+    <insert id="newHistory_" useGeneratedKeys="true" keyProperty="historyId">
+        insert into fuchuang.history (user_id, sample_id, sample_url, sample_txt, origin_name, origin, after, state, type, create_time)
+        value (#{userId}, #{sampleId}, #{sampleUrl}, #{sampleTxt}, #{originName}, #{origin}, #{after}, 0, #{type}, #{createTime})
+    </insert>
+
+    <update id="deleteHistoryById" parameterType="Integer">
+        update fuchuang.history
+        <set>
+            state = -1
+        </set>
+        where user_id = #{userId} and state != -1 and history_id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">#{id}</foreach>
+    </update>
+
+</mapper>

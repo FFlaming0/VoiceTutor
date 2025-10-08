@@ -1,0 +1,65 @@
+server:
+  port: 20624
+  address: 0.0.0.0
+  netty:
+    connection-timeout: 600000
+
+spring:
+  thymeleaf:
+    enabled: false
+  freemarker:
+    enabled: false
+#  webflux:
+#    uploads:
+#      enabled: true
+#  servlet:
+#    multipart:
+#      max-file-size: 2GB
+#      max-request-size: 1GB
+#      enabled: true
+
+  application:
+    name: audio-server
+  config:
+    import: optional:file:.env.audioserver-dev[.yaml]
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/fuchuang?useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: LuoPan20050915
+
+  # redis配置
+  data:
+    redis:
+      host: 114.55.110.226
+      port: 6379
+      password: LuoPan20050915
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 1
+          time-between-eviction-runs: 10s
+      database: 0
+
+  jackson:
+    default-property-inclusion: non_null # JSON处理时忽略空字段
+
+
+  rabbitmq:
+    host: fflamingo.top # 主机名
+    port: 5672 # 端口
+    virtual-host: /fuchuang # 虚拟主机
+    username: FFlamingO # 用户名
+    password: LuoPan20050915 # 密码
+
+
+ml:
+#  serverUrl: http://localhost:8080
+  serverUrl: http://192.168.6.226:8225
+
+logging:
+  level:
+    tech: DEBUG
+    reactor: DEBUG
+

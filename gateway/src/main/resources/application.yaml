@@ -1,0 +1,80 @@
+server:
+  port: 20621
+  address: 0.0.0.0
+#  ssl:
+#    enabled: true
+#    key-store: classpath:fuchuang.p12 # 证书文件路径
+#    key-store-password: changeit # 证书密码
+#    key-store-type: PKCS12           # 证书类型
+
+jwt:
+  signKey: FFlamingO-2025/02/28-fuchuang-1145141919810//
+  secretKey: FFlamingO2025/02
+  exclude-paths:
+    - /account/**
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 2GB
+      max-request-size: 3GB
+      enabled: true
+
+  application:
+    name: gateway # 服务名称
+#  config:
+#    import: optional:file:.env.gateway-dev[.yaml]
+
+  cloud:
+    gateway:
+      routes: # 网关路由配置
+        - id: user-server # 路由id，自定义，只要唯一即可
+          uri: lb://user-server # 路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates: # 路由断言，也就是判断请求是否符合路由规则的条件
+            - Path=/account/**, /user/** # 这个是按照路径匹配，只要以/user/开头就符合要求
+        - id: dao-user-server
+          uri: lb://dao-user-server
+#          uri: http://114.55.110.226:20625
+          predicates:
+            - Path=/dao/user/**
+        - id: audio-server
+#          uri: http://114.55.110.226:20624
+          uri: lb://audio-server
+          predicates:
+            - Path=/work/work/**
+        - id: dao-history-server
+          uri: lb://dao-history-server
+          predicates:
+            - Path=/dao/history/**
+        - id: file-server
+          uri: lb://file-server
+          predicates:
+            - Path=/files/**, /file/**
+        - id: sample-server
+          uri: lb://sample-server
+          predicates:
+            - Path=/work/sample/**, /work/samples, /work/sample
+
+
+      globalcors: # 全局的跨域处理
+        add-to-simple-url-handler-mapping: true # 解决options请求被拦截问题
+        corsConfigurations:
+          '[/**]':
+            allowedOriginPatterns:
+#              - "https://113.54.255.238:*"
+#              - "https://113.54.244.215:*"
+#              - "https://*.fflamingo.top"
+#              - "https://fflamingo.top" # 允许哪些网站的跨域请求
+              - "*"
+            allowedMethods: # 允许的跨域ajax的请求方式
+              - "GET"
+              - "POST"
+              - "DELETE"
+              - "PUT"
+              - "OPTIONS"
+            allowedHeaders: "*" # 允许在请求中携带的头信息
+            allowCredentials: true # 是否允许携带cookie
+            maxAge: 360000 # 这次跨域检测的有效期
+logging:
+  level:
+    tech.fflamingo: DEBUG

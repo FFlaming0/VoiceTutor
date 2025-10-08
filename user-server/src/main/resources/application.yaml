@@ -1,0 +1,96 @@
+server:
+  port: 20622
+  address: 0.0.0.0
+#  max-http-request-header-size: 16KB
+#  tomcat:
+#    max-http-form-post-size: 10MB
+
+
+spring:
+  application:
+    name: user-server
+
+  # 文件最大上传大小
+  servlet:
+    multipart:
+      max-file-size: 10240MB
+      max-request-size: 102400MB
+
+  # 邮箱配置信息
+  mail:
+    # 发送者邮箱
+    username: 740760236@qq.com
+    #申请到的授权码
+    password: zoqwazobxscgbfic
+    # 配置 SMTP 服务器地址
+    host: smtp.qq.com
+    port: 465
+    protocol: smtps
+    # 默认的邮件编码为UTF-8
+    default-encoding: UTF-8
+    # 配置SSL 加密工厂
+    properties:
+      mail:
+        smtp:
+          socketFactoryClass: javax.net.ssl.SSLSocketFactory
+          #表示开启 DEBUG 模式，这样，邮件发送过程的日志会在控制台打印出来，方便排查错误
+          debug: false
+          ssl: false
+
+  # redis配置
+  data:
+    redis:
+      host: 114.55.110.226
+      port: 6379
+      password: LuoPan20050915
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 1
+          time-between-eviction-runs: 10s
+      database: 0
+
+  rabbitmq:
+    host: 114.55.110.226 # 主机名
+    port: 5672 # 端口
+    virtual-host: /fuchuang # 虚拟主机
+    username: FFlamingO # 用户名
+    password: LuoPan20050915 # 密码
+
+  jackson:
+    default-property-inclusion: non_null # JSON处理时忽略空字段
+
+  #thymeleaf配置
+  #模板的模式，支持如：HTML、XML、TEXT、JAVASCRIPT等
+  thymeleaf:
+    mode: HTML
+    #编码，可不用配置
+    encoding: UTF-8
+    #内容类别，可不用配置
+    servlet:
+      content-type: text/html
+    #开发配置为false，避免修改模板还要重启服务器
+    cache: false
+    #配置模板路径，默认就是templates，可不用配置
+    prefix: classpath:/templates/
+#  cloud:
+#    openfeign:
+#      compression:
+#        request:
+#          enabled: true
+#          min-request-size: 2048
+#      httpclient:
+#        hc5:
+#          enabled: true
+
+jwt:
+  signKey: FFlamingO-2025/02/28-fuchuang-1145141919810//
+  secretKey: FFlamingO2025/02
+  expire: 43200000
+
+logging:
+  level:
+    tech.fflamingo: DEBUG
+    org.apache.http.wire: DEBUG
+    feign: DEBUG

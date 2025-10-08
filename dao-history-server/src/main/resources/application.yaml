@@ -1,0 +1,26 @@
+server:
+  port: 20625
+  address: 0.0.0.0
+
+spring:
+  application:
+    name: dao-history-server
+
+  datasource:
+    url: jdbc:mysql://114.55.110.226:3306/fuchuang?useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: LuoPan20050915
+
+  rabbitmq:
+    host: fflamingo.top # 主机名
+    port: 5672 # 端口
+    virtual-host: /fuchuang # 虚拟主机
+    username: FFlamingO # 用户名
+    password: LuoPan20050915 # 密码
+
+mybatis:
+  configuration:
+    #控制台输出mybatis日志
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    #mybatis驼峰命名自动映射    a_column(数据库命名规范) --> aColumn(java实体类命名规范)
+    map-underscore-to-camel-case: true
