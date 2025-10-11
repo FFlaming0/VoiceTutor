@@ -59,6 +59,8 @@
         <spring-starter-web.version>3.3.5</spring-starter-web.version>
         <elasticsearch-JavaClient.version>8.13.4</elasticsearch-JavaClient.version>
         <elasticsearch-SpringBoot.version>5.3.1</elasticsearch-SpringBoot.version>
+        <!--swagger工具-->
+        <swagger.version>2.2.0</swagger.version>
     </properties>
 
     <modules>
@@ -74,6 +76,14 @@
     </modules>
 
     <dependencies>
+
+        <!--swagger-->
+<!--        <dependency>-->
+<!--            <groupId>org.springdoc</groupId>-->
+<!--            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>-->
+<!--            <version>${swagger.version}</version>-->
+<!--        </dependency>-->
+
         <!--Spring Boot-->
         <dependency>
             <groupId>org.springframework.boot</groupId>

@@ -13,10 +13,18 @@ spring:
       max-request-size: 3GB
       enabled: true
 
+##阿里云OSS配置信息
+#aliyun:
+#  oss:
+##    endpoint: oss-cn-hangzhou.aliyuncs.com
+#    endpoint: oss-accelerate.aliyuncs.com
+
+#    bucketName: fuchuang-fflamingo
+
 #阿里云OSS配置信息
 aliyun:
   oss:
-#    endpoint: oss-cn-hangzhou.aliyuncs.com
+    #    endpoint: oss-cn-hangzhou.aliyuncs.com
     endpoint: oss-accelerate.aliyuncs.com
     accessKeyId: ${ALIYUN_ACCESS_KEY_ID}
     accessKeySecret: ${ALIYUN_ACCESS_KEY_SECRET}

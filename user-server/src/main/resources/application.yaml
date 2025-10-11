@@ -40,9 +40,9 @@ spring:
   # redis配置
   data:
     redis:
-      host: 114.55.110.226
+      host: host
       port: 6379
-      password: LuoPan20050915
+      password: password
       lettuce:
         pool:
           max-active: 10
@@ -52,11 +52,11 @@ spring:
       database: 0
 
   rabbitmq:
-    host: 114.55.110.226 # 主机名
+    host: host # 主机名
     port: 5672 # 端口
     virtual-host: /fuchuang # 虚拟主机
     username: FFlamingO # 用户名
-    password: LuoPan20050915 # 密码
+    password: password # 密码
 
   jackson:
     default-property-inclusion: non_null # JSON处理时忽略空字段

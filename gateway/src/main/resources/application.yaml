@@ -34,11 +34,9 @@ spring:
             - Path=/account/**, /user/** # 这个是按照路径匹配，只要以/user/开头就符合要求
         - id: dao-user-server
           uri: lb://dao-user-server
-#          uri: http://114.55.110.226:20625
           predicates:
             - Path=/dao/user/**
         - id: audio-server
-#          uri: http://114.55.110.226:20624
           uri: lb://audio-server
           predicates:
             - Path=/work/work/**

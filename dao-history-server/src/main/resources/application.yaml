@@ -7,16 +7,16 @@ spring:
     name: dao-history-server
 
   datasource:
-    url: jdbc:mysql://114.55.110.226:3306/fuchuang?useSSL=false&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://host:3306/fuchuang?useSSL=false&allowPublicKeyRetrieval=true
     username: root
-    password: LuoPan20050915
+    password: password
 
   rabbitmq:
-    host: fflamingo.top # 主机名
+    host: host # 主机名
     port: 5672 # 端口
     virtual-host: /fuchuang # 虚拟主机
     username: FFlamingO # 用户名
-    password: LuoPan20050915 # 密码
+    password: password # 密码
 
 mybatis:
   configuration:
